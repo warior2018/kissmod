@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:bamboo" },
+    { "tag": "c:glass_panes" }
+  ],
+  "result": { "id": "kissmod:bubble_wand", "count": 1, "components": { "minecraft:damage": 50 } }
+}

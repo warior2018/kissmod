@@ -1,0 +1,26 @@
+{
+  "kiss": {
+    "subtitle": "subtitles.kissmod.kiss",
+    "sounds": [
+      {
+        "name": "kissmod:kiss",
+        "volume": 1.0
+      }
+    ]
+  },
+  "disc_silence": {
+    "sounds": [
+      {
+        "name": "kissmod:silence"
+      }
+    ]
+  },
+  "disc_stream": {
+    "sounds": [
+      {
+        "name": "kissmod:silence",
+        "stream": true
+      }
+    ]
+  }
+}

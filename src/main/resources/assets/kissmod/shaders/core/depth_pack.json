@@ -1,0 +1,6 @@
+{
+  "vertex": "kissmod:cone_shadow",
+  "fragment": "kissmod:depth_pack",
+  "samplers": [ { "name": "DepthSampler" } ],
+  "uniforms": []
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [ { "item": "minecraft:porkchop" }, { "item": "minecraft:beef" }, { "item": "minecraft:mutton" } ],
+    [ { "item": "minecraft:porkchop" }, { "item": "minecraft:beef" }, { "item": "minecraft:mutton" } ],
+    { "item": "minecraft:glass_bottle" }
+  ],
+  "result": { "id": "kissmod:fat", "count": 1 }
+}

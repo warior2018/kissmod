@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "kissmod:bubble_wand" },
+    { "item": "kissmod:soap" }
+  ],
+  "result": { "id": "kissmod:bubble_wand", "count": 1 }
+}

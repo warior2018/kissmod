@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": { "layer0": "kissmod:item/bubble_wand" },
+  "overrides": [
+    { "predicate": { "kissmod:empty": 1 }, "model": "kissmod:item/bubble_wand_empty" }
+  ]
+}

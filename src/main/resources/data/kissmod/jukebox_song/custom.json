@@ -1,0 +1,8 @@
+{
+  "sound_event": "kissmod:disc_silence",
+  "description": {
+    "translate": "kissmod.disc.custom"
+  },
+  "length_in_seconds": 3600.0,
+  "comparator_output": 15
+}
