@@ -32,7 +32,7 @@ public class Mp3Stream implements AudioStream {
         this.bits = new Bitstream(in);
         try {
             Header h = bits.readFrame();
-            if (h == null) throw new IOException("пустой mp3");
+            if (h == null) throw new IOException("empty mp3");
             this.format = new AudioFormat(h.frequency(), 16, 1, true, false);
             // пропускаем начало, не декодируя (быстро)
             double ms = 0;
@@ -45,7 +45,7 @@ public class Mp3Stream implements AudioStream {
             if (h == null) ended = true;
         } catch (Exception e) {
             close();
-            throw new IOException("не удалось открыть mp3", e);
+            throw new IOException("failed to open mp3", e);
         }
     }
 

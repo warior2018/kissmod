@@ -100,7 +100,7 @@ public final class KissMusic {
             if (!sha1(up.buf).equals(up.id)) { p.displayClientMessage(Component.translatable("kissmod.music.bad"), true); return; }
             Files.write(dir(p.getServer()).resolve(up.id + ".mp3"), up.buf);
         } catch (Exception e) {
-            KissMod.LOGGER.error("kissmod: не удалось сохранить трек", e);
+            KissMod.LOGGER.error("kissmod: failed to save track", e);
             return;
         }
         burnDisc(p, up);
@@ -134,7 +134,7 @@ public final class KissMusic {
             if (!Files.exists(f)) return;
             SENDING.computeIfAbsent(p.getUUID(), k -> new ArrayDeque<>()).add(new Send(id, Files.readAllBytes(f), new int[]{0}));
         } catch (IOException e) {
-            KissMod.LOGGER.error("kissmod: не удалось прочитать трек", e);
+            KissMod.LOGGER.error("kissmod: failed to read track", e);
         }
     }
 

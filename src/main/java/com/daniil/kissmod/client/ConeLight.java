@@ -44,7 +44,7 @@ public final class ConeLight {
             event.registerShader(new ShaderInstance(event.getResourceProvider(), KissMod.id("depth_pack"),
                     DefaultVertexFormat.POSITION), s -> packShader = s);
         } catch (IOException e) {
-            KissMod.LOGGER.error("kissmod: не удалось загрузить шейдер тени конуса", e);
+            KissMod.LOGGER.error("kissmod: failed to load cone shadow shader", e);
         }
     }
 

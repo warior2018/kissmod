@@ -41,3 +41,6 @@ repo/
 
 # резервные копии
 *.bak
+
+# local archive (old Russian localization etc.)
+archive/

@@ -46,7 +46,7 @@ logoFile="icon.png"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-Поцелуй с другим игроком: Y — конус (5.25 бл, 75°), смотрите друг другу в лицо — и синематик-катсцена (3 варианта). I — погладить по голове. /kissbot — тестовый манекен.
+Affection between players: kiss cutscenes, hugs, gifts, snowball fights, custom music discs and soap bubbles.
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.

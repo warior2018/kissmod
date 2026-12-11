@@ -81,7 +81,7 @@ public final class KissMusicClient {
                 if (!Files.exists(cached(id))) Files.write(cached(id), data);
                 mc.execute(() -> UPLOADS.add(new Upload(id, title, data, seconds, new int[]{0})));
             } catch (Exception e) {
-                KissMod.LOGGER.error("kissmod: не удалось прочитать трек", e);
+                KissMod.LOGGER.error("kissmod: failed to read track", e);
             }
         });
     }
@@ -151,7 +151,7 @@ public final class KissMusicClient {
             if (!KissMusic.sha1(d.buf).equals(c.id())) return;
             Files.write(cached(c.id()), d.buf);
         } catch (Exception e) {
-            KissMod.LOGGER.error("kissmod: не удалось сохранить трек", e);
+            KissMod.LOGGER.error("kissmod: failed to save track", e);
             return;
         }
         for (Map.Entry<BlockPos, Pending> en : new ArrayList<>(WAITING.entrySet())) {
