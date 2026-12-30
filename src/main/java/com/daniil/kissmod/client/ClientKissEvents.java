@@ -153,6 +153,7 @@ public final class ClientKissEvents {
     @SubscribeEvent
     public static void onScreenOpening(ScreenEvent.Opening event) {
         Minecraft mc = Minecraft.getInstance();
+        // уложенного через Carry On не держим: у него обычная кнопка «Встать с кровати»
         if (event.getNewScreen() instanceof InBedChatScreen && mc.player != null
                 && ClientKissState.sleepOverride.containsKey(mc.player.getId())) {
             event.setCanceled(true);
@@ -256,11 +257,12 @@ public final class ClientKissEvents {
         Minecraft mc = Minecraft.getInstance();
         // ванильное затемнение сна — только для настоящего сна, не для нашей «лёжки»
         if (event.getName().equals(VanillaGuiLayers.SLEEP_OVERLAY) && mc.player != null
-                && ClientKissState.sleepOverride.containsKey(mc.player.getId())) {
+                && (ClientKissState.sleepOverride.containsKey(mc.player.getId()) || ClientKissState.tucked)) {
             event.setCanceled(true);
             return;
         }
-        if (ClientKissState.cutscene != null && !event.getName().equals(KissClient.HUD_LAYER)) {
+        if (ClientKissState.cutscene != null && !event.getName().equals(KissClient.HUD_LAYER)
+                && !event.getName().equals(KissClient.LETTER_LAYER)) {
             event.setCanceled(true);
         }
     }

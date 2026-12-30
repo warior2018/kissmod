@@ -123,6 +123,12 @@ dependencies {
     // декодер mp3 для своих пластинок (JLayer, LGPL) — классы идут внутрь kissmod-*.jar
     shade "javazoom:jlayer:1.0.1"
 
+    // Carry On (LGPL-3.0) — только для компиляции совместимости «уложить в кровать»; в jar не попадает
+    compileOnly files('libs/carryon-neoforge-1.21.1-2.2.8.jar')
+    // Waystones + Balm (ARR) — только их открытый API и события, для совместимости «телепорт с ношей»; в jar не попадают
+    compileOnly files('libs/waystones-neoforge-1.21.1-21.1.48.jar')
+    compileOnly files('libs/balm-neoforge-1.21.1-21.0.68.jar')
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"

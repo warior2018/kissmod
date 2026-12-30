@@ -69,7 +69,10 @@ public final class Cutscene {
             case ORBIT -> feetCenter.add(0, 1.55, 0);
             // лица встречаются над принявшим: DIP_KISS_REACH от ног ведущего (u смотрит на ведущего)
             case DIP -> feetCenter.add(this.u.scale(-(KissTimeline.DIP_KISS_REACH - KissTimeline.FACE_GAP))).add(0, KissTimeline.DIP_KISS_HEIGHT, 0);
-            case BED -> feetCenter.add(0, 0.30, 0).add(this.along.scale(0.25)); // головы на подушке
+            // «рядом» — головы на подушке; «сверху» — между лицом лежащего и головой сидящего
+            case BED -> KissTimeline.bedScene(seed) == 1
+                    ? feetCenter.add(0, 0.70, 0).add(this.along.scale(0.05))
+                    : feetCenter.add(0, 0.30, 0).add(this.along.scale(0.25));
             // поглаживание: смотрим на руку над головой того, кого гладят (u смотрит на гладящего)
             case PAT -> feetCenter.add(this.u.scale(-KissTimeline.PAT_GAP * 0.5)).add(0, 1.75, 0);
             case FLOWER, FLOWER_KISS, GIVE -> feetCenter.add(0, 1.40, 0);   // руки с подарком между ними
@@ -409,16 +412,34 @@ public final class Cutscene {
                 fov = (float) Mth.lerp(k, 0.92, 0.85);
             }
             case BED -> {
-                // небольшой облёт вокруг кровати: со стороны отправителя через изножье на другую сторону,
-                // камера чуть опускается и приближается
-                double k = smooth(whole);
-                double phi = Math.toRadians(Mth.lerp(k, 70.0, -70.0)); // 0° — со стороны ног
-                Vec3 dir = along.scale(-Math.cos(phi)).add(u.scale(Math.sin(phi)));
-                double r = Mth.lerp(k, 2.2, 1.8);
-                double h = Mth.lerp(k, 1.5, 1.05);
+                // Два плана с разных сторон кровати, камера низко — на уровне лиц, а не сверху.
+                // phi — угол от бока кровати: 0° — ровно сбоку, + — к изголовью, − — к ногам.
+                boolean second = e >= ptm.switchAt();
+                double s = second
+                        ? (e - ptm.switchAt()) / (ptm.shot2End() - ptm.switchAt())
+                        : (e - ptm.shot1Start()) / (ptm.switchAt() - ptm.shot1Start());
+                double k = smooth(s);
+                Vec3 side = new Vec3(-along.z, 0, along.x);
+                if (((seed >>> 6) & 1) == 1) side = side.reverse();
+                if (second) side = side.reverse();                     // второй план — с другой стороны
+                double phi, r, h;
+                if (KissTimeline.bedScene(seed) == 1) {
+                    // «сверху»: 1-й план — спереди-сбоку от сидящего (видно его лицо и лицо лежащего),
+                    // медленно подъезжаем, пока он наклоняется; 2-й — крупно у лиц во время поцелуя
+                    phi = second ? Mth.lerp(k, 60.0, 30.0) : Mth.lerp(k, 10.0, 42.0);
+                    r = second ? Mth.lerp(k, 1.55, 1.9) : Mth.lerp(k, 2.6, 2.0);
+                    h = second ? Mth.lerp(k, 0.05, 0.35) : Mth.lerp(k, 0.55, 0.30);
+                } else {
+                    // «рядом»: 1-й план — от ног вдоль тел к лицам; 2-й — с другой стороны у изголовья
+                    phi = second ? Mth.lerp(k, 50.0, 22.0) : Mth.lerp(k, -45.0, 10.0);
+                    r = second ? Mth.lerp(k, 1.6, 1.9) : Mth.lerp(k, 2.6, 2.0);
+                    h = second ? Mth.lerp(k, 0.35, 0.60) : Mth.lerp(k, 1.0, 0.55);
+                }
+                double ph = Math.toRadians(phi);
+                Vec3 dir = side.scale(Math.cos(ph)).add(along.scale(Math.sin(ph)));
                 pos = lookAt.add(dir.scale(r)).add(0, h, 0);
-                roll = (float) Mth.lerp(k, 2.0, 0.5);
-                fov = (float) Mth.lerp(k, 0.95, 0.82);
+                roll = (float) ((second ? -1.0 : 1.0) * Mth.lerp(k, 2.0, 0.5));
+                fov = (float) Mth.lerp(k, second ? 0.80 : 0.92, second ? 0.86 : 0.82);
             }
             default -> {
                 // ORBIT: два одинаковых облёта, второй — с противоположной стороны

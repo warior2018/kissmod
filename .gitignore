@@ -44,3 +44,6 @@ repo/
 
 # local archive (old Russian localization etc.)
 archive/
+
+# third-party jars used only for compiling optional integrations (not redistributed)
+libs/

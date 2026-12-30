@@ -1,5 +1,6 @@
 package com.daniil.kissmod.client;
 
+import java.util.List;
 import com.daniil.kissmod.KissMod;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
@@ -28,6 +29,7 @@ public class KissClient {
             new KeyMapping("key.kissmod.love", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_U, CATEGORY);
 
     public static final ResourceLocation HUD_LAYER = KissMod.id("overlay");
+    public static final ResourceLocation LETTER_LAYER = KissMod.id("love_letter");
 
     public KissClient(IEventBus modBus) {
         modBus.addListener(KissClient::onRegisterKeys);
@@ -48,6 +50,8 @@ public class KissClient {
         modBus.addListener((net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent e) ->
                 e.registerItem(new BubbleWandHand(), KissMod.BUBBLE_WAND.get()));
         modBus.addListener(KissClient::onRegisterLayers);
+        if (net.neoforged.fml.ModList.get().isLoaded("carryon") && net.neoforged.fml.ModList.get().isLoaded("waystones"))
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(WaystonesCarryOverlay::onRender);
         modBus.addListener(KissClient::onRegisterRenderers);
         modBus.addListener(KissClient::onAddLayers);
         modBus.addListener(ConeLight::onRegisterShaders);
@@ -82,5 +86,6 @@ public class KissClient {
     private static void onRegisterLayers(RegisterGuiLayersEvent event) {
         // ниже F3 — чтобы экран отладки всегда был поверх затемнения и полос кино
         event.registerBelow(VanillaGuiLayers.DEBUG_OVERLAY, HUD_LAYER, KissHud::render);
+        event.registerBelow(VanillaGuiLayers.DEBUG_OVERLAY, LETTER_LAYER, LoveLetterOverlay::render);
     }
 }

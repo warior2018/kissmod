@@ -24,8 +24,8 @@ public final class KissAnim {
             if (aS > 0.0F) {
                 float tS = (float) ((ClientKissState.clientTicks - solo.start()) + ptS);
                 self(solo, aS, tS, head, rightArm, leftArm, rightLeg, leftLeg);
-                BodyFollow.inertia(entity.getId(), tS, 2.0F, head, rightArm, leftArm, rightLeg, leftLeg);
-                BodyFollow.apply(entity, aS, tS, !entity.isSleeping() && !ClientKissState.lying.contains(entity.getId()), Mth.sin(tS * 0.16F), Mth.sin(tS * 0.09F),
+                if (near(entity)) BodyFollow.inertia(entity.getId(), tS, 2.0F, head, rightArm, leftArm, rightLeg, leftLeg);
+                if (near(entity)) BodyFollow.apply(entity, aS, tS, !entity.isSleeping() && !ClientKissState.lying.contains(entity.getId()), Mth.sin(tS * 0.16F), Mth.sin(tS * 0.09F),
                         head, body, rightArm, leftArm, rightLeg, leftLeg);
                 hat.copyFrom(head);
             }
@@ -57,7 +57,7 @@ public final class KissAnim {
             case FOOD_FEED -> foodFeed(pose.leader(), a, t, breath, sway, head, rightArm, leftArm, rightLeg, leftLeg);
             default -> orbit(pose.seed(), pose.leader(), a, t, smooch, breath, sway, head, rightArm, leftArm, rightLeg, leftLeg);
         }
-        BodyFollow.inertia(entity.getId(), t, 1.0F, head, rightArm, leftArm, rightLeg, leftLeg); // до эмоций
+        if (near(entity)) BodyFollow.inertia(entity.getId(), t, 1.0F, head, rightArm, leftArm, rightLeg, leftLeg); // до эмоций
         emotions(pose.variant(), pose.seed(), pose.variant() == KissVariant.SNOW ? snowPlanFor(entity, pose) : null,
                 pose.victimTurn(), pose.leader(), a, t, head, rightArm, leftArm, rightLeg, leftLeg);
         body.xRot = Mth.lerp(a, body.xRot, body.xRot + 0.03F * breath); // тело чуть «дышит»
@@ -65,7 +65,7 @@ public final class KissAnim {
         // DIP и BED — тело уже повёрнуто целиком, там только инерция и дыхание плеч
         boolean standing = pose.variant() != KissVariant.DIP && pose.variant() != KissVariant.BED && !entity.isSleeping()
                 && !ClientKissState.lying.contains(entity.getId());
-        BodyFollow.apply(entity, a, t, standing, breath, sway, head, body, rightArm, leftArm, rightLeg, leftLeg);
+        if (near(entity)) BodyFollow.apply(entity, a, t, standing, breath, sway, head, body, rightArm, leftArm, rightLeg, leftLeg);
         hat.copyFrom(head);
     }
 
@@ -801,6 +801,11 @@ public final class KissAnim {
     }
 
     /** Плавно переводит часть модели к целевым углам с силой k (0..1). */
+    /** «Живой» слой считаем только для тех, кто ближе 40 блоков: дальше мелких движений всё равно не видно. */
+    private static boolean near(LivingEntity e) {
+        return Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceToSqr(e.position()) < 40 * 40;
+    }
+
     private static void rot(ModelPart p, float k, float x, float y, float z) {
         p.xRot = Mth.lerp(k, p.xRot, x);
         p.yRot = Mth.lerp(k, p.yRot, y);

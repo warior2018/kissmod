@@ -116,6 +116,29 @@ public final class KissServer {
         }
         return false;
     }
+    /**
+     * Для других модов (Vanilla Pets): центр сцены поцелуя, в которой сейчас игрок (не «действие»), или null.
+     * Вызывается через рефлексию, поэтому сигнатуру не менять.
+     */
+    public static Vec3 sceneCenter(UUID player) {
+        for (Kiss k : ACTIVE) {
+            if ((player.equals(k.a) || player.equals(k.b)) && !k.variant.isAction()) return k.mid;
+        }
+        return null;
+    }
+
+    /**
+     * Для других модов (Vanilla Pets): кровать, на которой игрок сейчас по сцене kissmod — поцелуй в кровати или
+     * «лежит после поцелуя» днём; иначе null. Вызывается через рефлексию, сигнатуру не менять.
+     */
+    public static BlockPos sceneBed(UUID player) {
+        for (Kiss k : ACTIVE) {
+            if ((player.equals(k.a) || player.equals(k.b)) && k.bed != null) return k.bed;
+        }
+        Lying l = LYING.get(player);
+        return l != null ? l.bed() : null;
+    }
+
     private static final Set<UUID> BUSY = new HashSet<>();
     private static long now;
     /** /kissvariant — принудительный вариант для тестов (null — случайно). */
@@ -123,6 +146,9 @@ public final class KissServer {
     private static String bedFail = "";
     private static final Map<UUID, Long> PAT_COOLDOWN = new HashMap<>();
     private static final Map<UUID, Long> LOVE_COOLDOWN = new HashMap<>();
+    /** Кому игрок уже отправлял «люблю» за эту сессию сервера — второе и дальше считаются напоминанием. */
+    private static final Map<UUID, Set<UUID>> LOVE_SENT = new HashMap<>();
+    public static final int LOVE_PHRASES = 3;
     private static final int LOVE_COOLDOWN_TICKS = 30 * 20;
 
     /** Сцена «на себя»: съесть / выпить самому. */
@@ -241,15 +267,16 @@ public final class KissServer {
         ServerPlayer t = p.server.getPlayerList().getPlayer(targetId);
         if (t == null || t == p) return;
         LOVE_COOLDOWN.put(p.getUUID(), now + LOVE_COOLDOWN_TICKS);
-        // всем в чат
+        boolean remind = !LOVE_SENT.computeIfAbsent(p.getUUID(), k -> new HashSet<>()).add(targetId);
+        int phrase = t.getRandom().nextInt(LOVE_PHRASES);
+        // всем в чат — одна из нескольких фраз
         p.server.getPlayerList().broadcastSystemMessage(
-                Component.translatable("kissmod.love.broadcast", p.getDisplayName(), t.getDisplayName())
+                Component.translatable("kissmod.love.broadcast." + t.getRandom().nextInt(LOVE_PHRASES),
+                                p.getDisplayName(), t.getDisplayName())
                         .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE), false);
-        // получателю — выделенная строка над хотбаром, звук и сердечки над головой
-        t.displayClientMessage(Component.literal("\u2764 ").withStyle(net.minecraft.ChatFormatting.RED)
-                .append(Component.translatable("kissmod.love.you", p.getDisplayName())
-                        .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE, net.minecraft.ChatFormatting.BOLD))
-                .append(Component.literal(" \u2764").withStyle(net.minecraft.ChatFormatting.RED)), true);
+        // получателю — прилетающее письмо (рисует клиент), звук и сердечки над головой
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(t,
+                new com.daniil.kissmod.net.KissLetterPayload(p.getGameProfile().getName(), phrase, remind));
         t.playNotifySound(SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 1.0f, 1.4f);
         t.serverLevel().sendParticles(ParticleTypes.HEART, t.getX(), t.getY() + 2.1, t.getZ(), 7, 0.4, 0.2, 0.4, 0);
         p.displayClientMessage(Component.translatable("kissmod.love.sent", t.getDisplayName()), true);

@@ -84,24 +84,30 @@ public class KissMod {
         modBus.addListener(KissNetwork::register);
         NeoForge.EVENT_BUS.register(KissServer.class);
         NeoForge.EVENT_BUS.addListener(KissMod::onBrewing);
+        com.daniil.kissmod.compat.TuckIntoBed.init();   // Carry On: уложить игрока в кровать
+        if (net.neoforged.fml.ModList.get().isLoaded("carryon") && net.neoforged.fml.ModList.get().isLoaded("waystones"))
+            com.daniil.kissmod.compat.WaystonesCarry.init();   // Carry On + Waystones: телепорт с ношей
     }
 
-    /** Зельеварка: бутылка воды + древесный уголь (зола) → щёлок; щёлок + жир (крафт: 2 сырого мяса + бутылка) → мыльный раствор. */
+    /** Зельеварка: вода + древесный уголь (зола) → щёлок; вода + сырое мясо → жир; щёлок + жир → мыльный раствор. */
     private static void onBrewing(net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent event) {
-        event.getBuilder().addRecipe(new net.neoforged.neoforge.common.brewing.IBrewingRecipe() {
-            @Override
-            public boolean isInput(net.minecraft.world.item.ItemStack s) {
-                var pc = s.get(net.minecraft.core.component.DataComponents.POTION_CONTENTS);
-                return s.is(net.minecraft.world.item.Items.POTION) && pc != null
-                        && pc.is(net.minecraft.world.item.alchemy.Potions.WATER);
-            }
-            @Override
-            public boolean isIngredient(net.minecraft.world.item.ItemStack s) { return s.is(net.minecraft.world.item.Items.CHARCOAL); }
-            @Override
-            public net.minecraft.world.item.ItemStack getOutput(net.minecraft.world.item.ItemStack in, net.minecraft.world.item.ItemStack ing) {
-                return isInput(in) && isIngredient(ing) ? new net.minecraft.world.item.ItemStack(LYE.get()) : net.minecraft.world.item.ItemStack.EMPTY;
-            }
-        });
+        // обычный рецепт зельеварки (его видит JEI): бутылка воды + древесный уголь → щёлок
+        event.getBuilder().addRecipe(
+                net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(false,
+                        net.minecraft.core.component.DataComponents.POTION_CONTENTS,
+                        new net.minecraft.world.item.alchemy.PotionContents(net.minecraft.world.item.alchemy.Potions.WATER),
+                        net.minecraft.world.item.Items.POTION),
+                net.minecraft.world.item.crafting.Ingredient.of(net.minecraft.world.item.Items.CHARCOAL),
+                new net.minecraft.world.item.ItemStack(LYE.get()));
+        // бутылка воды + сырое мясо → бутылка жира (жир вытапливают из мяса в кипятке)
+        event.getBuilder().addRecipe(
+                net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(false,
+                        net.minecraft.core.component.DataComponents.POTION_CONTENTS,
+                        new net.minecraft.world.item.alchemy.PotionContents(net.minecraft.world.item.alchemy.Potions.WATER),
+                        net.minecraft.world.item.Items.POTION),
+                net.minecraft.world.item.crafting.Ingredient.of(net.minecraft.world.item.Items.PORKCHOP,
+                        net.minecraft.world.item.Items.BEEF, net.minecraft.world.item.Items.MUTTON),
+                new net.minecraft.world.item.ItemStack(FAT.get()));
         event.getBuilder().addRecipe(net.minecraft.world.item.crafting.Ingredient.of(LYE.get()),
                 net.minecraft.world.item.crafting.Ingredient.of(FAT.get()),
                 new net.minecraft.world.item.ItemStack(SOAP.get()));

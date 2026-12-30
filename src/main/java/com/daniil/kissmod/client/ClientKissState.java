@@ -23,6 +23,10 @@ public final class ClientKissState {
     private ClientKissState() {}
 
     public static long clientTicks;
+    /** Нас уложили в кровать через Carry On — кнопки «Встать» нет. */
+    public static boolean tucked;
+    /** Кто едет с нами через Waystones (Carry On) — для подменю в окне камня. */
+    public static com.daniil.kissmod.net.KissCarryInfoPayload carryInfo = new com.daniil.kissmod.net.KissCarryInfoPayload(0, java.util.List.of());
 
     // режим прицела (K)
     public static boolean targeting;
@@ -276,6 +280,8 @@ public final class ClientKissState {
     }
 
     public static void reset() {
+        tucked = false;
+        carryInfo = new com.daniil.kissmod.net.KissCarryInfoPayload(0, java.util.List.of());
         clearSkip();
         solos.clear();
         localSkipTicks = 0;

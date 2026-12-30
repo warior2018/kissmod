@@ -28,6 +28,12 @@ public final class KissNetwork {
                 (p, ctx) -> ctx.enqueueWork(() -> com.daniil.kissmod.client.music.KissMusicClient.onChunk(p)));
         r.playToClient(com.daniil.kissmod.music.MusicPayloads.Play.TYPE, com.daniil.kissmod.music.MusicPayloads.Play.CODEC,
                 (p, ctx) -> ctx.enqueueWork(() -> com.daniil.kissmod.client.music.KissMusicClient.onPlay(p)));
+        r.playToClient(KissCarryInfoPayload.TYPE, KissCarryInfoPayload.CODEC,
+                (p, ctx) -> ctx.enqueueWork(() -> com.daniil.kissmod.client.ClientKissState.carryInfo = p));
+        r.playToClient(KissTuckPayload.TYPE, KissTuckPayload.CODEC,
+                (p, ctx) -> ctx.enqueueWork(() -> com.daniil.kissmod.client.ClientKissState.tucked = p.tucked()));
+        r.playToClient(KissLetterPayload.TYPE, KissLetterPayload.CODEC,
+                (p, ctx) -> ctx.enqueueWork(() -> com.daniil.kissmod.client.LoveLetterOverlay.onLetter(p)));
         r.playToServer(KissLovePayload.TYPE, KissLovePayload.CODEC,
                 (p, ctx) -> ctx.enqueueWork(() -> KissServer.onLove((ServerPlayer) ctx.player(), p.target())));
         r.playToServer(KissSelfPayload.TYPE, KissSelfPayload.CODEC,

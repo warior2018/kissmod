@@ -164,7 +164,7 @@ public final class KissTimeline {
     public static int bedScene(int seed) { return (seed >>> 8) & 1; }
     public static int withBedScene(int seed, int scene) { return (seed & ~(1 << 8)) | ((scene & 1) << 8); }
     /** «Сверху»: сначала сидит и смотрит, с этого тика наклоняется к лицу (за STRADDLE_LEAN_LEN тиков). */
-    public static final int STRADDLE_LEAN_AT = SHOT1_START + 36, STRADDLE_LEAN_LEN = 24;
+    public static final int STRADDLE_LEAN_AT = SHOT1_START + 70, STRADDLE_LEAN_LEN = 30;
     /** «Сверху»: сидящий — над бёдрами лежащего (на столько блоков от его головы к ногам) и ниже на столько. */
     public static final double STRADDLE_BACK = 0.77, STRADDLE_DROP = 0.45;
 

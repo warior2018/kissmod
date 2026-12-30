@@ -25,7 +25,6 @@ public class LoveScreen extends Screen {
 
     private static final int ROWS = 8, ROW_H = 24, W = 260;
     private static final ResourceLocation HEART = ResourceLocation.withDefaultNamespace("hud/heart/full");
-    private static final ResourceLocation HEART_HALF = ResourceLocation.withDefaultNamespace("hud/heart/half");
     private static final ResourceLocation HEART_EMPTY = ResourceLocation.withDefaultNamespace("hud/heart/container");
     private final List<PlayerInfo> players = new ArrayList<>();
     private final List<Button> sendButtons = new ArrayList<>();
@@ -88,12 +87,12 @@ public class LoveScreen extends Screen {
         float t = (System.currentTimeMillis() % 1200) / 1200f;
         float pulse = 1f + 0.15f * Mth.sin(t * Mth.TWO_PI);
         int tw = font.width(title);
-        heart(g, HEART, width / 2 - tw / 2 - 14, ty - 1, pulse);
-        heart(g, HEART, width / 2 + tw / 2 + 5, ty - 1, pulse);
-        // ниточка из сердечек под заголовком
+        heart(g, width / 2 - tw / 2 - 14, ty - 1, pulse);
+        heart(g, width / 2 + tw / 2 + 5, ty - 1, pulse);
+        // ниточка из полных сердечек под заголовком — по ней бежит «волна»
         for (int i = -3; i <= 3; i++) {
-            ResourceLocation h = i == 0 ? HEART : Math.abs(i) == 1 ? HEART_HALF : HEART_EMPTY;
-            g.blitSprite(h, width / 2 - 4 + i * 11, ty + 11 + (i % 2 == 0 ? 0 : 1), 9, 9);
+            float wave = 0.85f + 0.2f * Mth.sin((t - i * 0.12f) * Mth.TWO_PI);
+            heart(g, width / 2 - 4 + i * 11, ty + 11 + (i % 2 == 0 ? 0 : 1), wave);
         }
         if (left > 0) {
             g.drawCenteredString(font, Component.translatable("kissmod.love.wait", (left + 999) / 1000),
@@ -110,8 +109,8 @@ public class LoveScreen extends Screen {
             g.fill(left(), y, left() + W - 94, y + 20, 0x80000000);
             PlayerFaceRenderer.draw(g, p.getSkin(), left() + 2, y + 2, 16);
             g.drawString(font, p.getProfile().getName(), left() + 24, y + 6, 0xFFFFFF);
-            g.blitSprite(SENT.contains(p.getProfile().getId()) ? HEART : HEART_EMPTY,
-                    left() + W - 94 - 13, y + 5, 9, 9);   // полное — уже отправлял
+            if (SENT.contains(p.getProfile().getId())) heart(g, left() + W - 94 - 13, y + 5, 1f);   // полное — уже отправлял
+            else g.blitSprite(HEART_EMPTY, left() + W - 94 - 13, y + 5, 9, 9);
         }
         if (players.size() > ROWS) {
             g.drawCenteredString(font, (scroll + 1) + "–" + (scroll + rows) + " / " + players.size(),
@@ -119,11 +118,13 @@ public class LoveScreen extends Screen {
         }
     }
 
-    private static void heart(GuiGraphics g, ResourceLocation sprite, int x, int y, float scale) {
+    /** Полное сердечко: как в ванильной полоске здоровья — сначала контур, сверху заливка. */
+    private static void heart(GuiGraphics g, int x, int y, float scale) {
         g.pose().pushPose();
         g.pose().translate(x + 4.5f, y + 4.5f, 0);
         g.pose().scale(scale, scale, 1);
-        g.blitSprite(sprite, -5, -5, 9, 9);
+        g.blitSprite(HEART_EMPTY, -5, -5, 9, 9);
+        g.blitSprite(HEART, -5, -5, 9, 9);
         g.pose().popPose();
     }
 
