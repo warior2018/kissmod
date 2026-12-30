@@ -1,15 +1,14 @@
 # kissmod
 
 **kissmod** is a Minecraft mod for **NeoForge 1.21.1** that adds affectionate interactions between players:
-cinematic kiss scenes, head pats, gifts, shared meals, snowball fights, love letters, custom music discs and soap
-bubbles.
+cinematic kiss scenes, head pats, gifts, shared meals, snowball fights, love letters and soap bubbles.
 
 - **Current version:** 1.28.0
 - **Minecraft:** 1.21.1
 - **Loader:** NeoForge 21.1.x
 - **Side:** required on both the server (host) and every client
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md)
-- **License:** [MIT](LICENSE) (bundled JLayer: LGPL-2.1, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md))
+- **License:** [MIT](LICENSE) (see also [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md))
 - **Optional integrations:** [Carry On](https://www.curseforge.com/minecraft/mc-mods/carry-on),
   [Waystones](https://www.curseforge.com/minecraft/mc-mods/waystones)
 
@@ -63,7 +62,6 @@ the first letter, reminders and the chat message. 30-second cooldown.
   / `sceneBed` methods).
 
 ### Items
-- **Blank Disc** — burn any `.mp3` from the `kissmod_music` folder onto a disc; it plays for everyone nearby.
 - **Bubble Wand** — hold right-click to blow soap bubbles (50 bubbles per charge). The wand does not break when
   empty and is refilled with Soap Solution.
 
@@ -76,7 +74,6 @@ the first letter, reminders and the chat message. 30-second cooldown.
 | Bottle of Fat | Water Bottle + raw porkchop, beef or mutton (brewing stand) |
 | Lye | Water Bottle + Charcoal (brewing stand) |
 | Soap Solution | Lye + Bottle of Fat (brewing stand) |
-| Blank Disc | 8 coal in a ring |
 
 ---
 
@@ -129,11 +126,11 @@ into a `libs/` folder next to `build.gradle` before building:
 | 1.8 – 1.11 | Item actions: head pat, flowers, item hand-over, shared-meal scenes |
 | 1.12 – 1.21 | Emotion animation layer, snowball fights with cover, blush effect, obstacle-aware camera |
 | 1.22 | Eating and drinking yourself, with a cutscene |
-| 1.23 | Custom music discs from `.mp3` files |
+| 1.23 | Custom music discs from `.mp3` files (removed in 1.28) |
 | 1.24 | API for the mimiCutie mod; closer hostile-mob check |
 | 1.25 | Love menu, kiss counter with celebrations, "on top" bed scene and double beds, livelier animations, soap bubbles |
 | 1.26 | Full hearts in the love menu, animated love letters, more phrases, Carry On: tuck a player into bed |
 | 1.27 | Carry On + Waystones: teleport together with carried players and animals |
-| 1.28 | Pets moved to the separate Vanilla Pets mod; automatic doors removed; tucked players can get up; API for Vanilla Pets |
+| 1.28 | Pets moved to the separate Vanilla Pets mod; automatic doors and music discs removed; tucked players can get up; API for Vanilla Pets |
 
 See [CHANGELOG.md](CHANGELOG.md) for full details of every release.

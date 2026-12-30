@@ -25,24 +25,8 @@ public class KissMod {
     public static final DeferredHolder<SoundEvent, SoundEvent> KISS_SOUND =
             SOUNDS.register("kiss", () -> SoundEvent.createVariableRangeEvent(id("kiss")));
 
-    // ---- свои пластинки ----
-    public static final DeferredHolder<SoundEvent, SoundEvent> DISC_SILENCE =
-            SOUNDS.register("disc_silence", () -> SoundEvent.createVariableRangeEvent(id("disc_silence")));
-    public static final DeferredHolder<SoundEvent, SoundEvent> DISC_STREAM =
-            SOUNDS.register("disc_stream", () -> SoundEvent.createVariableRangeEvent(id("disc_stream")));
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.item.JukeboxSong> CUSTOM_SONG =
-            net.minecraft.resources.ResourceKey.create(Registries.JUKEBOX_SONG, id("custom"));
-
     public static final net.neoforged.neoforge.registries.DeferredRegister.Items ITEMS =
             net.neoforged.neoforge.registries.DeferredRegister.createItems(MODID);
-    public static final net.neoforged.neoforge.registries.DeferredItem<com.daniil.kissmod.music.BlankDiscItem> BLANK_DISC =
-            ITEMS.register("blank_disc", () -> new com.daniil.kissmod.music.BlankDiscItem(
-                    new net.minecraft.world.item.Item.Properties().stacksTo(16)));
-    public static final net.neoforged.neoforge.registries.DeferredItem<com.daniil.kissmod.music.CustomDiscItem> CUSTOM_DISC =
-            ITEMS.register("custom_disc", () -> new com.daniil.kissmod.music.CustomDiscItem(
-                    new net.minecraft.world.item.Item.Properties().stacksTo(1)
-                            .rarity(net.minecraft.world.item.Rarity.RARE).jukeboxPlayable(CUSTOM_SONG)));
-
     public static final net.neoforged.neoforge.registries.DeferredItem<com.daniil.kissmod.item.BubbleWandItem> BUBBLE_WAND =
             ITEMS.register("bubble_wand", () -> new com.daniil.kissmod.item.BubbleWandItem(
                     new net.minecraft.world.item.Item.Properties().durability(50)));
@@ -79,7 +63,6 @@ public class KissMod {
         ENTITIES.register(modBus);
         ITEMS.register(modBus);
         modBus.addListener(KissMod::onCreativeTabs);
-        NeoForge.EVENT_BUS.register(com.daniil.kissmod.music.KissMusic.class);
         modBus.addListener(KissMod::onAttributes);
         modBus.addListener(KissNetwork::register);
         NeoForge.EVENT_BUS.register(KissServer.class);
@@ -115,7 +98,6 @@ public class KissMod {
 
     private static void onCreativeTabs(net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == net.minecraft.world.item.CreativeModeTabs.TOOLS_AND_UTILITIES) {
-            event.accept(BLANK_DISC.get());
             event.accept(BUBBLE_WAND.get());
             event.accept(FAT.get());
             event.accept(LYE.get());

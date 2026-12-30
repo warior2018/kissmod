@@ -19,15 +19,6 @@ public final class KissNetwork {
         r.playToServer(KissGetUpPayload.TYPE, KissGetUpPayload.CODEC,
                 (p, ctx) -> ctx.enqueueWork(() -> KissServer.onGetUp((ServerPlayer) ctx.player())));
 
-        // свои пластинки
-        r.playToServer(com.daniil.kissmod.music.MusicPayloads.Upload.TYPE, com.daniil.kissmod.music.MusicPayloads.Upload.CODEC,
-                (p, ctx) -> ctx.enqueueWork(() -> com.daniil.kissmod.music.KissMusic.onUpload((ServerPlayer) ctx.player(), p)));
-        r.playToServer(com.daniil.kissmod.music.MusicPayloads.Request.TYPE, com.daniil.kissmod.music.MusicPayloads.Request.CODEC,
-                (p, ctx) -> ctx.enqueueWork(() -> com.daniil.kissmod.music.KissMusic.onRequest((ServerPlayer) ctx.player(), p.id())));
-        r.playToClient(com.daniil.kissmod.music.MusicPayloads.Chunk.TYPE, com.daniil.kissmod.music.MusicPayloads.Chunk.CODEC,
-                (p, ctx) -> ctx.enqueueWork(() -> com.daniil.kissmod.client.music.KissMusicClient.onChunk(p)));
-        r.playToClient(com.daniil.kissmod.music.MusicPayloads.Play.TYPE, com.daniil.kissmod.music.MusicPayloads.Play.CODEC,
-                (p, ctx) -> ctx.enqueueWork(() -> com.daniil.kissmod.client.music.KissMusicClient.onPlay(p)));
         r.playToClient(KissCarryInfoPayload.TYPE, KissCarryInfoPayload.CODEC,
                 (p, ctx) -> ctx.enqueueWork(() -> com.daniil.kissmod.client.ClientKissState.carryInfo = p));
         r.playToClient(KissTuckPayload.TYPE, KissTuckPayload.CODEC,

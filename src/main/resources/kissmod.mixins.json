@@ -3,9 +3,7 @@
   "minVersion": "0.8",
   "package": "com.daniil.kissmod.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [
-    "JukeboxSongPlayerMixin"
-  ],
+  "mixins": [],
   "client": [
     "CameraMixin",
     "MinecraftMixin",

@@ -59,7 +59,6 @@ public class KissClient {
         NeoForge.EVENT_BUS.register(ConeLight.class);
         NeoForge.EVENT_BUS.register(SnowballRenderer.class);
         NeoForge.EVENT_BUS.register(MilestoneRenderer.class);
-        NeoForge.EVENT_BUS.register(com.daniil.kissmod.client.music.KissMusicClient.class);
     }
 
     private static void onRegisterKeys(RegisterKeyMappingsEvent event) {
